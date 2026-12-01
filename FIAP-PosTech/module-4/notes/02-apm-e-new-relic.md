@@ -3,9 +3,12 @@
  - Oferece 100 GB de ingestão de dados gratuita
  - Usuário ilimitado com acesso a todos os módulos
  - Organização de contas
-    - Organição contém _accounts_
-    - Accounts: possui dados, usuários associados e configurações.
-    - Usuário
+ - Oferece 100 GB de ingestão de dados gratuita
+ - Usuário ilimitado com acesso a todos os módulos
+ - Organização de contas
+    - Organização contém _accounts_
+    - Accounts: possuem dados, usuários associados e configurações.
+    - Usuário: representação de uma pessoa ou conta de serviço
 - Níveis de contas
     - Basic (read only): acessos a dashboards e coisas
     - Core: acesso a logs, errors, integração com IDE e debugs
@@ -16,6 +19,7 @@
 - Desde entrada até saída
 - Tipos
     - Web: iniciadas por requisiçõpes http (sync) críticas para UX
+    - Web: iniciadas por requisições HTTP (sync), críticas para a experiência do usuário
     - Background: jobs, fila, cron (async)
 
 ## Instrumentação automática e manual
@@ -45,11 +49,11 @@
 
 ## Service Map
 - Serve para visualizar dependências
-- Construido automaticamento a partir da análise de tráfego
+- Construído automaticamente a partir da análise de tráfego
 
 ## Tagging e Metadata
-- Tags: metadados de alto nível. Mutáveis e usados para filtragem de inventário e agrupamento.
-- Custom Attributes: metadados de baixo nível e associados a eventos de forma imutável
+ - Tags: metadados de alto nível, mutáveis e usados para filtragem de inventário e agrupamento.
+ - Custom Attributes: metadados de baixo nível associados a eventos de forma imutável
 
 ## Governança de Tags
 - Env, team, service-level e owner são tags obrigatórias em escala
@@ -61,19 +65,19 @@
 - É possível coletar métricas customizadas e registros JSONs completos
 
 ## Sampling e retenção de dados
-- Mecanismo integrante do new relic que armazena parte dos traces para otimizar recursos
-- New Relic equilibra custo e performance com a seguinte estratégia:
+ - Mecanismo integrante do New Relic que armazena parte dos traces para otimizar recursos
+ - New Relic equilibra custo e desempenho com a seguinte estratégia:
     - Métricas e logs por mais tempo
     - Eventos e traces por 8 dias (mais pesados)
 
 ## Usuários e papéis
-- Sistema de controle no New Relic é o RBAC
-- Usuários adicionados à uma org e podem ter uma ou mais contas associadas a uma role dentro delas
+ - O sistema de controle no New Relic é o RBAC
+ - Usuários adicionados a uma org podem ter uma ou mais contas associadas a uma role dentro delas
 
 ## Tipos de chaves
 - License: usadas para enviar dados de telemetria
-- User: herda permissões do user e permite integrar com API e base de dados
-- Browser: coletar dados de perfomance do frontend
+ - User: herda permissões do usuário e permite integrar com a API e a base de dados
+ - Browser: para coletar dados de desempenho do frontend
 
 ## Arquitetura do New Relic (APM) — Resumo
 
@@ -103,8 +107,8 @@
 
 ## Exemplos práticos
 
-- Ciclo de "harvest" (exemplo):
-    - Agente coleta métricas/traces localmente por um período (p.ex. 60s), agrupa em buffers e prepara payloads.
+ - Ciclo de "harvest" (exemplo):
+    - O agente coleta métricas/traces localmente por um período (p.ex. 60 s), agrupa em buffers e prepara payloads.
     - Ao final do ciclo, o agente envia (flush) os dados para os endpoints de ingestão via HTTPS/TLS.
     - A ingestão valida, enriquece e encaminha para processamento; em caso de falha o agente faz retry com backoff.
     - Observação: durações e frequência variam por agente e configuração (amostragem, batch size, limites de banda).
@@ -133,3 +137,19 @@
 --
 
 (Adicione mais exemplos ou query snippets que queira salvar aqui.)
+
+# Hosts, containers e métricas
+- O New Relic Infrastructure Agent é um daemon leve e de alta performance projetado para ser executado no nível do sistema operacional e coletar e processar dados de desempenho.
+- O agente coleta dados de inventário e métricas:
+    - Dados de inventário: coletados em intervalos maiores e quando ocorrem mudanças.
+    - Métricas: coletadas regularmente, independentemente de mudanças.
+    - Tipos comuns de eventos/amostras:
+        - InfrastructureEvent: eventos relacionados à infraestrutura (hosts, metadados, tags).
+        - InventoryEvent: eventos de inventário (mudanças de pacote, propriedades do host).
+        - MetricEvent: métricas agregadas (CPU, memória, I/O, uso de disco).
+        - ProcessSample: amostras de processos (PID, uso de CPU e memória por processo).
+        - ContainerSample: amostras específicas por container (uso de CPU, memória, rede e filesystem por container).
+        - NetworkSample: amostras de rede (bytes transmitidos/recebidos, pacotes, interfaces).
+        - FilesystemSample: amostras de sistemas de arquivos (uso, inodes, latências de I/O).
+        - DockerContainerSample: informações específicas de contêineres Docker, quando aplicável.
+- Esses eventos permitem correlação entre métricas, inventário e traces para análise e troubleshooting.
